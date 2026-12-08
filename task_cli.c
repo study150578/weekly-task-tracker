@@ -28,15 +28,11 @@ typedef struct {
  * - Otherwise return 1.
  */
 static int load_state(const char *path, WeekStat *w) {
-    (void)path;
-    (void)w;
-
     FILE *fp = fopen(path,"rb");
     if(!fp)
     {
         w->task_count = 0;
         w->next_id = 1;
-        fclose(fp);
         return 1;
     }
 
@@ -60,8 +56,6 @@ static int load_state(const char *path, WeekStat *w) {
  * - Return 1 if 1 block was written, else 0.
  */
 static int save_state(const char *path, const WeekStat *w) {
-    (void)path;
-    (void)w;
     FILE *fp = fopen(path,"wb");
 
     if(!fp)
@@ -82,9 +76,6 @@ static int save_state(const char *path, const WeekStat *w) {
  * - Return the new task's id.
  */
 static int add_task(WeekStat *w, const char *title, int target_units) {
-    (void)w;
-    (void)title;
-    (void)target_units;
     if(w->task_count >= MAX_TASKS||target_units<=0)
     {
         return -1;
@@ -107,14 +98,11 @@ static int add_task(WeekStat *w, const char *title, int target_units) {
  * - Return 1 on update, or 0 if no task had that `id`.
  */
 static int inc_task(WeekStat *w, int id, int step) {
-    (void)w;
-    (void)id;
-    (void)step;
     if(step <=0)
     {
         return 0;
     }
-    for(int i=0;i<w->task_count-1;i++)
+    for(int i=0;i<w->task_count;i++)
     {
         if(w->total_task[i].id==id)
         {
@@ -157,8 +145,6 @@ static int mark_task_complete(WeekStat *w, int id) {
  * - Cast counts to float before dividing, multiply by 100.0f, and return.
  */
 static float calc_progress_percent(const WeekStat *w) {
-    (void)w;
-
     if(w->task_count==0)
     {
         return 0.0f;
@@ -257,5 +243,5 @@ int main(int argc, char **argv) {
     }
     printf("Usage: wtkr ls | add \"title\" [units] | inc <id> [step] | done <id>\n");
 
-    return 0;
+    return 1;
 }
