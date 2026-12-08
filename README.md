@@ -13,5 +13,22 @@ A lightweight, zero-dependency weekly task tracker CLI written in C for Windows.
 
 Compile with `gcc` (MinGW / MSYS2 on Windows):
 
-```powershell
-gcc -Wall -Wextra -O2 wtkr.c -o wtkr.exe
+# Powershell
+gcc -Wall -Wextra -O2 task_cli.c -o wtkr.exe
+
+## Commands
+task_cli or task_cli ls — Show overall progress percentage and list all tasks ([x] or [ ], ID, title, and done/target).
+
+task_cli add "<title>" [units] — Add a task with optional target units (defaults to 1).
+
+task_cli inc <id> [step] — Increase done_units for task <id> by step (defaults to 1), clamped at target_units.
+
+task_cli done <id> — Set done_units equal to target_units for task <id>.
+
+# Usage Examples
+PowerShell
+.\task_cli.exe add "Read socket programming notes" 4
+.\task_cli.exe add "Finish weekly revision"
+.\task_cli.exe inc 1 2
+.\task_cli.exe done 2
+.\task_cli.exe ls
