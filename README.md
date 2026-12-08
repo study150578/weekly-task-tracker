@@ -1,4 +1,4 @@
-# wtkr
+# Weekly-Task-Tracker
 
 A lightweight, zero-dependency weekly task tracker CLI written in C for Windows. It tracks tasks with unit targets, calculates overall completion percentage, and persists state in a local binary file (`week_state.bin`).
 
